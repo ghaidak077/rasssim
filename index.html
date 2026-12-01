@@ -61,7 +61,7 @@ nav a{position:relative;text-decoration:none;padding:6px 0}nav a:hover,nav a.on{
 nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e)}nav a.on:after,nav a:hover:after{transform:none}
 header .btn{min-height:44px;padding:0 20px;font-size:14px}
 /* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 70px;overflow:hidden;background:radial-gradient(60% 50% at 50% 55%,rgba(232,80,2,.28),transparent 70%)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 clamp(72px,14vh,128px);overflow:hidden;background:radial-gradient(60% 50% at 50% 55%,rgba(232,80,2,.28),transparent 70%)}
 .ghost-word{z-index:0;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:20vw/1 var(--h);opacity:.06;white-space:nowrap;pointer-events:none}
 .hero-img{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform;transform:translate3d(var(--px,0px),calc(var(--py,0px) + var(--sy,0px)),0)}
 .hero-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:75% 100%;-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 60%),linear-gradient(to bottom,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 5%,#000 60%),linear-gradient(to bottom,#000 80%,transparent);mask-composite:intersect;opacity:0;animation:hz 1.8s .1s var(--e) forwards,kb 24s 2s ease-in-out infinite alternate}
@@ -73,8 +73,6 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 .eyebrow{display:block;color:var(--accent)!important;letter-spacing:.22em}
 .eyebrow:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:1px}
 .hero h1 em,.final h2 em{font-style:normal;color:var(--accent)}
-.cue{display:none}
-@media(min-width:900px){.cue{display:block;position:absolute;z-index:2;left:calc(50% - min(600px,50vw - 20px));bottom:28px;width:1px;height:56px;background:linear-gradient(var(--accent),transparent);transform-origin:top}}
 .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(13,7,6,.82) 0,rgba(13,7,6,.45) 42%,transparent 70%)}
 .hero h1 .soft{color:var(--muted)}
 .hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 i{display:block;font-style:normal}
@@ -256,7 +254,6 @@ html{overflow-x:clip}
 @media(min-width:1100px){.bento{grid-template-columns:repeat(4,1fr)}}
 @keyframes hz{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:none}}
 @keyframes spin{to{--a:360deg}}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,80,2,.55)}70%,100%{box-shadow:0 0 0 14px rgba(232,80,2,0)}}
@@ -270,7 +267,7 @@ html{overflow-x:clip}
  .float .card{animation:up .8s var(--d,1s) both}
  .float>:nth-child(2){--d:1.12s}.float>:nth-child(3){--d:1.24s}
  
- .prog.pop:before{animation:spin 4s linear 1 forwards}.cue{animation:cue 2.4s ease-in-out infinite}
+ .prog.pop:before{animation:spin 4s linear 1 forwards}
  
  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 40% at 50% 62%,rgba(232,80,2,.2),transparent 70%);pointer-events:none}
  
@@ -345,7 +342,7 @@ header .wrap{gap:8px}
 </div></header>
 
 <main id="top">
-<section class="hero" style="padding-bottom:0">
+<section class="hero">
  <div class="ghost-word" aria-hidden="true">Rassim</div>
  <div class="hero-img"><picture><source media="(max-width:899px)" srcset="assets/hero-mobile.avif" width="896" height="1200"><img src="assets/hero.avif" alt="Rassim sitting on a bench in a dark gym" width="2000" height="1116" fetchpriority="high"></picture></div>
  <div class="wrap">
@@ -354,7 +351,6 @@ header .wrap{gap:8px}
   <p class="sub">Training and nutrition built around your schedule. Start with a free 20-minute call.</p>
   <div class="row"><div class="cta"><a class="btn" data-book data-cta="hero">Book My Free Call <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="label proof">Free · 20 minutes · No payment</p></div><a href="#programs" class="label">See programs</a></div>
  </div>
- <i class="cue" aria-hidden="true"></i>
 </section>
 
 <div class="tape" aria-hidden="true">
